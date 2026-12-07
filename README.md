@@ -16,7 +16,7 @@ The button shows the fishing pole when the sound is on, and a crossed-out grey p
 | `/bobber lock` | Lock or unlock the button |
 | `/bobber reset` | Put the button back in the middle of the screen |
 | `/bobber show` | Show the button |
-| `/bobber hide` | Hide the button |
+| `/bobber hide` | Hide the button (it stays hidden until `/bobber show`) |
 
 Translated into the ten WoW client languages. Other languages use English.
 

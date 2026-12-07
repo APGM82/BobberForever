@@ -10,6 +10,7 @@ local DEFAULTS = {
     x        = 0,
     y        = -150,
     locked   = false,
+    hidden   = false,
 }
 
 -- sonido mientras pescas
@@ -132,14 +133,23 @@ local function Build()
 
     Place()
     Refresh()
+    button:SetShown(not db.hidden)
 end
 
 local frame = CreateFrame("Frame")
 frame:RegisterEvent("ADDON_LOADED")
+frame:RegisterEvent("PLAYER_LOGIN")
 frame:RegisterEvent("PLAYER_LOGOUT")
 frame:SetScript("OnEvent", function(self, event, name)
     if event == "PLAYER_LOGOUT" then
         TurnOff()
+        return
+    end
+    if event == "PLAYER_LOGIN" then
+        -- oculto: que sepa como recuperarlo
+        if db.hidden then
+            Say("button hidden. |cffffd100/bobber show|r brings it back.")
+        end
         return
     end
     if name ~= ADDON then return end
@@ -169,8 +179,10 @@ SlashCmdList.BOBBERFOREVER = function(msg)
         Place()
         Say("button back in place.")
     elseif cmd == "show" then
+        db.hidden = false
         button:Show()
     elseif cmd == "hide" then
+        db.hidden = true
         button:Hide()
         Say("button hidden. |cffffd100/bobber show|r brings it back.")
     elseif cmd == "toggle" then
