@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.02
 
 - `/bobber hide` is remembered: the button stays hidden after a reload or a new session until `/bobber show`. While it's hidden, a line in the chat at login reminds you how to bring it back.
 
